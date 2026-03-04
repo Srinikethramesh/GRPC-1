@@ -1,0 +1,23 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "com.grpc.ketih";
+option java_outer_classname = "StockTradingProto";
+
+message StockRequest{
+  string stock_sybmol=1;
+}
+
+message StockResponse{
+  string stock_sybmol=1;
+  double price=2;
+  string timestamp=3;
+}
+
+service StockTradingService{
+
+  //Unary rpc -> get current stock price
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+
+  //server streaming
+  rpc subscribeStockPrice(StockRequest) returns (stream StockResponse);
+}
